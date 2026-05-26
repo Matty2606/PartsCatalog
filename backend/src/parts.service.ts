@@ -4,12 +4,10 @@ import { Repository, ILike } from 'typeorm';
 import { Part, Category, Supplier, PriceChange, User } from './entities';
 import { CreatePartDto, UpdatePartDto, CreateCategoryDto, CreateSupplierDto } from './dtos';
 
-/**
- * Сервис для работы с деталями, категориями и поставщиками
- */
+
 @Injectable()
 export class PartsService {
-  // MOCK ДАННЫЕ для тестирования (когда БД недоступна)
+
   private mockCategories: Category[] = [
     { id: 1, name: 'Электроника', description: 'Электронные компоненты', parts: [] },
     { id: 2, name: 'Механика', description: 'Механические детали', parts: [] },
@@ -80,9 +78,7 @@ export class PartsService {
     private priceChangesRepository: Repository<PriceChange>,
   ) {}
 
-  /**
-   * Получить все детали с фильтрацией и поиском
-   */
+
   async findAllParts(searchQuery?: string, categoryId?: number, supplierId?: number) {
     try {
       const query = this.partsRepository.createQueryBuilder('part')
@@ -127,9 +123,7 @@ export class PartsService {
     }
   }
 
-  /**
-   * Получить деталь по ID
-   */
+
   async findPartById(id: number) {
     try {
       const part = await this.partsRepository.findOne({
@@ -145,9 +139,7 @@ export class PartsService {
     }
   }
 
-  /**
-   * Создать новую деталь
-   */
+
   async createPart(createPartDto: CreatePartDto) {
     try {
       const { supplier_id, category_id } = createPartDto;
@@ -181,9 +173,6 @@ export class PartsService {
     }
   }
 
-  /**
-   * Обновить деталь
-   */
   async updatePart(id: number, updatePartDto: UpdatePartDto, userId: number) {
     try {
       const part = await this.findPartById(id);
@@ -208,9 +197,7 @@ export class PartsService {
     }
   }
 
-  /**
-   * Удалить деталь
-   */
+
   async deletePart(id: number) {
     try {
       const part = await this.findPartById(id);
@@ -222,9 +209,7 @@ export class PartsService {
     }
   }
 
-  /**
-   * Получить все категории
-   */
+
   async findAllCategories() {
     try {
       return await this.categoriesRepository.find();
@@ -234,9 +219,7 @@ export class PartsService {
     }
   }
 
-  /**
-   * Создать категорию
-   */
+
   async createCategory(createCategoryDto: CreateCategoryDto) {
     try {
       const category = this.categoriesRepository.create(createCategoryDto);
@@ -249,9 +232,6 @@ export class PartsService {
     }
   }
 
-  /**
-   * Удалить категорию
-   */
   async deleteCategory(id: number) {
     try {
       const category = await this.categoriesRepository.findOne({ where: { id } });
@@ -264,9 +244,7 @@ export class PartsService {
     }
   }
 
-  /**
-   * Получить всех поставщиков
-   */
+
   async findAllSuppliers() {
     try {
       return await this.suppliersRepository.find();
@@ -276,9 +254,7 @@ export class PartsService {
     }
   }
 
-  /**
-   * Создать поставщика
-   */
+
   async createSupplier(createSupplierDto: CreateSupplierDto) {
     try {
       const supplier = this.suppliersRepository.create(createSupplierDto);
@@ -291,9 +267,7 @@ export class PartsService {
     }
   }
 
-  /**
-   * Удалить поставщика
-   */
+
   async deleteSupplier(id: number) {
     try {
       const supplier = await this.suppliersRepository.findOne({ where: { id } });

@@ -6,9 +6,7 @@ import * as bcrypt from 'bcrypt';
 import { User } from './entities';
 import { RegisterDto, LoginDto } from './dtos';
 
-/**
- * Сервис аутентификации
- */
+
 @Injectable()
 export class AuthService {
   constructor(
@@ -17,9 +15,7 @@ export class AuthService {
     private jwtService: JwtService,
   ) {}
 
-  /**
-   * Регистрация нового пользователя
-   */
+
   async register(registerDto: RegisterDto) {
     const { name, email, password, age } = registerDto;
 
@@ -29,10 +25,8 @@ export class AuthService {
       throw new ConflictException('Пользователь с этим email уже существует');
     }
 
-    // Хешируем пароль
     const password_hash = await bcrypt.hash(password, 10);
 
-    // Создаём нового пользователя
     const user = this.usersRepository.create({
       name,
       email,
@@ -46,13 +40,10 @@ export class AuthService {
     return this.generateToken(user);
   }
 
-  /**
-   * Вход пользователя
-   */
+
   async login(loginDto: LoginDto) {
     const { email, password } = loginDto;
 
-    // Находим пользователя по email
     const user = await this.usersRepository.findOne({ where: { email } });
     if (!user) {
       throw new UnauthorizedException('Неверный email или пароль');
@@ -67,9 +58,7 @@ export class AuthService {
     return this.generateToken(user);
   }
 
-  /**
-   * Генерирует JWT токен
-   */
+
   private generateToken(user: User) {
     const payload = { sub: user.id, email: user.email, role: user.role };
     return {
@@ -78,9 +67,7 @@ export class AuthService {
     };
   }
 
-  /**
-   * Проверяет токен и возвращает данные пользователя
-   */
+
   async validateToken(token: string) {
     try {
       return this.jwtService.verify(token);

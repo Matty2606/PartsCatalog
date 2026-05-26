@@ -1,6 +1,4 @@
--- ============================================
--- Функции
--- ============================================
+
 
 CREATE OR REPLACE FUNCTION get_average_part_price()
 RETURNS NUMERIC AS $$

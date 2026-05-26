@@ -1,9 +1,6 @@
 import { Injectable, CanActivate, ExecutionContext, UnauthorizedException, ForbiddenException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 
-/**
- * Guard для проверки JWT токена
- */
 @Injectable()
 export class AuthGuard implements CanActivate {
   constructor(private jwtService: JwtService) {}
@@ -38,9 +35,6 @@ export class AuthGuard implements CanActivate {
   }
 }
 
-/**
- * Guard для проверки роли администратора
- */
 @Injectable()
 export class AdminGuard implements CanActivate {
   constructor(private jwtService: JwtService) {}

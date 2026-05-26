@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 
-// ==================== ТИПЫ ====================
+
 interface User {
   id: number;
   name: string;
@@ -38,7 +38,7 @@ interface Supplier {
   address: string;
 }
 
-// ==================== СТИЛИ ====================
+
 const styles = `
   * {
     margin: 0;
@@ -342,15 +342,14 @@ const styles = `
   }
 `;
 
-// ==================== ОСНОВНОЙ КОМПОНЕНТ ====================
+
 export default function App() {
-  // Состояния
+
   const [page, setPage] = useState<'catalog' | 'login' | 'register' | 'profile' | 'admin'>('catalog');
   const [user, setUser] = useState<User | null>(null);
   const [token, setToken] = useState<string | null>(null);
   const [message, setMessage] = useState<{ type: 'success' | 'error' | 'info'; text: string } | null>(null);
 
-  // Данные каталога
   const [parts, setParts] = useState<Part[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
   const [suppliers, setSuppliers] = useState<Supplier[]>([]);
@@ -367,7 +366,7 @@ export default function App() {
 
   const API = 'http://localhost:3001/api';
 
-  // ==================== ИНИЦИАЛИЗАЦИЯ ====================
+
   useEffect(() => {
     const savedToken = localStorage.getItem('token');
     const savedUser = localStorage.getItem('user');
@@ -378,7 +377,7 @@ export default function App() {
     loadCatalogData();
   }, []);
 
-  // ==================== API ЗАПРОСЫ ====================
+
   const loadCatalogData = async () => {
     const errors: string[] = [];
 

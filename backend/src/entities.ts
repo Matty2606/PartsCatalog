@@ -1,8 +1,4 @@
 import { Entity, PrimaryGeneratedColumn, Column, ManyToOne, OneToMany, CreateDateColumn, UpdateDateColumn, JoinColumn } from 'typeorm';
-
-/**
- * Сущность Пользователя
- */
 @Entity('users')
 export class User {
   @PrimaryGeneratedColumn()
@@ -30,9 +26,6 @@ export class User {
   priceChanges!: PriceChange[];
 }
 
-/**
- * Сущность Категории деталей
- */
 @Entity('categories')
 export class Category {
   @PrimaryGeneratedColumn()
@@ -72,9 +65,6 @@ export class Supplier {
   parts!: Part[];
 }
 
-/**
- * Сущность Детали
- */
 @Entity('parts')
 export class Part {
   @PrimaryGeneratedColumn()
@@ -119,9 +109,6 @@ export class Part {
   priceChanges!: PriceChange[];
 }
 
-/**
- * Сущность Истории изменения цен
- */
 @Entity('price_changes')
 export class PriceChange {
   @PrimaryGeneratedColumn()
